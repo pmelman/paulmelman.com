@@ -175,6 +175,43 @@
     .link-item:nth-child(1) { animation: rise 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .link-item:nth-child(2) { animation: rise 0.55s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .link-item:nth-child(3) { animation: rise 0.55s 0.20s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Expandable projects */
+    .projects summary {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1.05rem 0;
+      cursor: pointer;
+      list-style: none;
+      color: var(--text);
+      transition: color 0.12s ease;
+    }
+
+    .projects summary::-webkit-details-marker { display: none; }
+    .projects summary:hover { color: var(--text-bright); }
+    .projects summary:hover .link-desc { color: #6b6b60; }
+
+    .chevron { transition: transform 0.15s ease; }
+    .projects details[open] .chevron { transform: rotate(90deg); }
+
+    .sub-links {
+      list-style: none;
+      padding: 0 0 0.6rem 1.9rem;
+    }
+
+    .sub-links a {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      text-decoration: none;
+      color: var(--text);
+      transition: color 0.12s ease;
+    }
+
+    .sub-links a:hover { color: var(--text-bright); }
+    .sub-links a:hover .link-desc { color: #6b6b60; }
   </style>
 </head>
 <body>
@@ -198,12 +235,28 @@
           <span class="link-desc">newsletter</span>
         </a>
       </li>
-      <li class="link-item">
-        <a href="https://zine-maker.com/" target="_blank" rel="noopener noreferrer">
-          <span class="link-arrow">→</span>
-          <span class="link-name">zine maker</span>
-          <span class="link-desc">web app</span>
-        </a>
+      <li class="link-item projects">
+        <details>
+          <summary>
+            <span class="link-arrow chevron">→</span>
+            <span class="link-name">projects</span>
+            <span class="link-desc">2 things</span>
+          </summary>
+          <ul class="sub-links">
+            <li>
+              <a href="https://zine-maker.com/" target="_blank" rel="noopener noreferrer">
+                <span class="link-name">zine maker</span>
+                <span class="link-desc">web app</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/pmelman/pokemon-foom" target="_blank" rel="noopener noreferrer">
+                <span class="link-name">pokemon foom</span>
+                <span class="link-desc">github</span>
+              </a>
+            </li>
+          </ul>
+        </details>
       </li>
     </ul>
   </div>
